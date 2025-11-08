@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advanced Drawing App – Realtime</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="toolbar">
+<div class="group">
+<span class="label">Tools</span>
+<button data-tool="pencil" class="tool active">✏️ Pencil</button>
+<button data-tool="brush" class="tool">🖌️ Brush</button>
+<button data-tool="eraser" class="tool">🧽 Eraser</button>
+<button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+<button id="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+<label class="slider">Width <input id="width" type="range" min="1" max="40" value="4"/></label>
+</div>
+<div class="group">
+<span class="label">Shapes</span>
+<label class="check"><input type="checkbox" id="fill"/> Fill</label>
+<button data-shape="free" class="shape active">Free</button>
+<button data-shape="line" class="shape">Line</button>
+<button data-shape="rect" class="shape">Rectangle</button>
+<button data-shape="circle" class="shape">Circle</button>
+<button data-shape="triangle" class="shape">Triangle</button>
+<button data-shape="arrow" class="shape">Arrow</button>
+</div>
+<div class="group">
+<span class="label">Colors</span>
+<div class="swatches" id="colors"></div>
+<input id="colorPicker" type="color" value="#111111"/>
+<button id="clear">🗑️ Clear</button>
+<span class="presence" id="presence">• 0 online</span>
+</div>
+</header>
+
+
+<main class="stage">
+<canvas id="canvas" width="1280" height="720"></canvas>
+<div id="cursors" aria-hidden="true"></div>
+</main>
+
+
+<footer class="status">
+<span id="latency">—</span>
+<span id="room">room: default</span>
+</footer>
+
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
